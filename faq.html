@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Patrick Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .faq-page {
+      min-height: 100dvh;
+      background: var(--dark);
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .faq-page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 20%, rgba(255,78,145,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(255,217,61,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .faq-page__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-page__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+
+    .faq-page__back:hover { color: var(--pink); }
+
+    .faq-page__header {
+      margin-bottom: 3rem;
+    }
+
+    .faq-page__header .section-tag {
+      margin-bottom: 0.75rem;
+    }
+
+    .faq-page__header h1 {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-page__header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 1rem;
+    }
+
+    .faq-page .faq__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-page .faq__item {
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .faq-page .faq__q {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: none;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1.2rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background 0.2s;
+    }
+
+    .faq-page .faq__q:hover  { background: rgba(255,255,255,0.08); }
+    .faq-page .faq__q.open   { color: var(--pink); }
+    .faq-page .faq__icon     { font-size: 1.3rem; font-weight: 300; transition: transform 0.3s ease; flex-shrink: 0; }
+    .faq-page .faq__q.open .faq__icon { transform: rotate(45deg); }
+
+    .faq-page .faq__a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-page .faq__a.open {
+      max-height: 200px;
+      padding: 0.75rem 1.5rem 1.2rem;
+    }
+
+    .faq-page__cta {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .faq-page__cta p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="faq-page">
+    <div class="faq-page__inner">
+
+      <a class="faq-page__back" href="index.html">← Вернуться на главную</a>
+
+      <div class="faq-page__header">
+        <div class="section-tag">❓ FAQ</div>
+        <h1>Частые вопросы</h1>
+        <p>Отвечаем на то, что спрашивают чаще всего</p>
+      </div>
+
+      <div class="faq__list">
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Сколько идёт доставка? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">От 15 до 25 дней — зависит от страны и способа доставки. Китай обычно быстрее, Европа чуть дольше.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Как можно оплатить? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">Принимаем любой удобный способ — банковская карта, перевод на карту, криптовалюта.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Что если размер не подойдёт? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">Перед заказом помогаем с размерной сеткой конкретного бренда. Если всё же не подошло — обсуждаем решение индивидуально.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Можно ли заказать конкретную вещь по ссылке? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">Да! Просто скинь ссылку на товар с любого сайта — Poizon, Taobao, Farfetch и других. Мы найдём и привезём.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Как убедиться что товар настоящий? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">Работаем только с проверенными поставщиками. Перед отправкой делаем фото и видео товара — ты видишь что получаешь.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Есть ли минимальная сумма заказа? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">Нет минимальной суммы. Можно заказать хоть одну вещь — подберём оптимальную стоимость доставки.</div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">
+            Как отслеживать заказ? <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__a">После отправки даём трек-номер и сопровождаем до получения. Всегда на связи в Telegram.</div>
+        </div>
+
+      </div>
+
+      <div class="faq-page__cta">
+        <p>Не нашёл ответа?</p>
+        <a class="btn btn--primary" href="https://t.me/patrikshoop" target="_blank" rel="noopener">
+          <span class="btn__icon">📲</span>
+          Спросить в Telegram
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq__q.open').forEach(b => {
+        b.classList.remove('open');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.classList.add('open');
+        answer.classList.add('open');
+      }
+    }
+  </script>
+</body>
+</html>
